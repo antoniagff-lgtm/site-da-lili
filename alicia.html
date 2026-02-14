@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>Bem-Vinda Lili</title>
+
+<!-- FONTES FOFAS -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Quicksand', sans-serif;
+    background: linear-gradient(45deg,#ffd6eb,#ffe6f5,#ffcce6);
+    background-size: 300% 300%;
+    animation: fundo 10s infinite alternate;
+    overflow-x:hidden;
+}
+
+@keyframes fundo{
+    0%{background-position:0% 50%;}
+    100%{background-position:100% 50%;}
+}
+
+/* TÍTULOS */
+h1,h2{
+    font-family:'Great Vibes', cursive;
+    font-size:50px;
+    color:#ff4da6;
+}
+
+/* BOTÕES */
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:25px;
+    background:#ff66b2;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 15px #ff66b2;
+}
+
+/* TELA INICIAL */
+#inicio{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+/* LOGIN */
+#login{
+    display:none;
+    height:100vh;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+input{
+    padding:12px;
+    border-radius:20px;
+    border:2px solid #ff99cc;
+    margin:10px;
+    text-align:center;
+    transition:0.3s;
+}
+
+input:focus{
+    box-shadow:0 0 15px #ff99cc;
+    transform:scale(1.05);
+}
+
+/* MENU */
+#menu{
+    display:none;
+    text-align:center;
+    padding:20px;
+}
+
+/* PÁGINAS */
+.pagina{
+    display:none;
+    padding:20px;
+    text-align:center;
+}
+
+/* GALERIA */
+.galeria{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:15px;
+}
+
+.galeria img{
+    width:100%;
+    border-radius:15px;
+    transition:0.3s;
+}
+
+.galeria img:hover{
+    transform:scale(1.05);
+}
+
+/* MENSAGEM SECRETA */
+#mensagemSecreta{
+    display:none;
+    margin-top:20px;
+    background:white;
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+/* CORAÇÕES */
+.coracao{
+    position:fixed;
+    color:#ff4da6;
+    animation: subir 5s linear infinite;
+}
+
+@keyframes subir{
+    0%{bottom:-50px;opacity:1;}
+    100%{bottom:100%;opacity:0;}
+}
+
+</style>
+</head>
+<body>
+   <audio id="musica" autoplay loop>
+    <source src="musica.mp3.mp3" type="audio/mp3">
+</audio>
+
+</audio>
+
+
+<!-- TELA INICIAL -->
+<div id="inicio">
+    <h1> Seja Bem-Vinda </h1>
+    <button onclick="entrarLogin()">Entrar 🎀</button>
+</div>
+
+<!-- LOGIN -->
+<div id="login">
+    <h2> Digite a senha </h2>
+    <input type="password" id="senha" >
+    <button onclick="verificarSenha()">Entrar</button>
+    <p id="erro"></p>
+</div>
+
+<!-- MENU -->
+<div id="menu">
+    <h1> Bem-Vinda </h1>
+    <button onclick="mostrarPagina('contador')">Contador</button>
+    <button onclick="mostrarPagina('galeria')">Galeria</button>
+    <button onclick="mostrarPagina('carta')">Carta</button>
+</div>
+
+<!-- PÁGINAS -->
+<div id="contador" class="pagina">
+    <h2>Tempo de Amizade </h2>
+    <p id="contadorTempo"></p>
+    <img src="imagens/hello.kuromi.jfif" class="img-abaixo">
+</div>
+
+<div id="galeria" class="pagina">
+    <h2> Galeria </h2>
+    <div class="galeria">
+      <div class="galeria">
+    <img src="imagens/1.jpeg">
+    <img src="imagens/2.jpeg">
+    <img src="imagens/3.jpeg">
+    <img src="imagens/4.jpeg">
+    <img src="imagens/5.jpeg">
+    <img src="imagens/6.jpeg">
+    <img src="imagens/7.jpeg">
+    <img src="imagens/8.jpeg">
+    <img src="imagens/9.jpeg">
+    <img src="imagens/10.jpeg">
+    <img src="imagens/11.jpeg">
+    <img src="imagens/12.jpeg">
+    <img src="imagens/13.jpeg">
+    <img src="imagens/12.jpeg">
+</div>
+
+    </div>
+</div>
+
+<div id="carta" class="pagina">
+    <h2>Carta para Alícia 💌</h2>
+    <p>Obrigada por estar comigo desde 2020. 🎀</p>
+    <button onclick="abrirMensagem()">Abrir mensagem secreta </button>
+    <div id="mensagemSecreta">
+        Alícia,
+
+Eu nem sei explicar direito o quanto é bom ter você como minha melhor amiga. É como se a vida tivesse ficado mais leve desde que você entrou nela. Você transforma dias comuns em memórias especiais, risadas simples em momentos inesquecíveis e problemas grandes em coisas que parecem menores quando estou ao seu lado.
+
+Ter você comigo é ter alguém que me entende até no silêncio. É saber que posso contar tudo, chorar sem medo, rir sem vergonha e ser exatamente quem eu sou. Você é meu porto seguro, minha parceira de loucuras, minha conselheira nas horas difíceis e a dona das melhores risadas da minha vida.
+
+Desde 10 de agosto de 2020, cada dia ao seu lado virou parte da minha história favorita. E se eu pudesse escolher mil vezes, escolheria você em todas elas para ser minha melhor amiga. 
+
+Obrigada por existir, por cuidar de mim, por me apoiar e por deixar minha vida mais colorida. Você é uma das partes mais importantes dela.
+    </div>
+</div>
+
+<script>
+
+const senhaCorreta="123";
+
+/* ENTRAR LOGIN */
+function entrarLogin(){
+    document.getElementById("inicio").style.display="none";
+    document.getElementById("login").style.display="flex";
+}
+
+/* VERIFICAR SENHA */
+function verificarSenha(){
+    let senha=document.getElementById("senha").value;
+    if(senha===senhaCorreta){
+        document.getElementById("login").style.display="none";
+        document.getElementById("menu").style.display="block";
+        mostrarPagina("contador");
+    }else{
+        document.getElementById("erro").innerText="Senha incorreta 💔";
+    }
+}
+
+/* MOSTRAR PÁGINA */
+function mostrarPagina(id){
+    let paginas=document.querySelectorAll(".pagina");
+    paginas.forEach(p=>p.style.display="none");
+    document.getElementById(id).style.display="block";
+}
+
+/* CONTADOR EM TEMPO REAL */
+function atualizarContador(){
+    const inicio=new Date("2020-08-10T00:00:00");
+    const agora=new Date();
+    const diff=agora-inicio;
+
+    const dias=Math.floor(diff/(1000*60*60*24));
+    const horas=Math.floor((diff/(1000*60*60))%24);
+    const minutos=Math.floor((diff/(1000*60))%60);
+    const segundos=Math.floor((diff/1000)%60);
+
+    const texto=`${dias} dias, ${horas}h ${minutos}m ${segundos}s 💖`;
+
+    document.getElementById("contador").innerText=texto;
+    document.getElementById("contadorInicio").innerText=texto;
+}
+
+setInterval(atualizarContador,1000);
+
+/* MENSAGEM SECRETA */
+function abrirMensagem(){
+    document.getElementById("mensagemSecreta").style.display="block";
+}
+
+/* CORAÇÕES */
+setInterval(()=>{
+    const coracao=document.createElement("div");
+    coracao.classList.add("coracao");
+    coracao.innerHTML="💖";
+    coracao.style.left=Math.random()*100+"%";
+    document.body.appendChild(coracao);
+    setTimeout(()=>coracao.remove(),5000);
+},1000);
+window.addEventListener("load", () => {
+    const audio = document.getElementById("musica");
+    audio.play().catch(() => {
+        document.addEventListener("click", () => {
+            audio.play();
+        }, { once: true });
+    });
+});
+
+</script>
+
+</body>
+</html>
